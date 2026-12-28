@@ -41,7 +41,7 @@ import { Globe, type GlobeMarker } from "./Globe";
 import { LangProvider, LangToggle, useLang, type Lang } from "./i18n";
 import { CountUp, Reveal, TiltCard } from "./motion";
 
-const REPO = "https://github.com/solsalasdata-arch/ecopulse-solana";
+const REPO = "https://github.com/solsalasdata/ecopulse-solana";
 const MARKER_SIZE: Record<Severity, number> = { low: 0.035, medium: 0.05, high: 0.065, critical: 0.085 };
 const GLASS = "glass rounded-3xl";
 
