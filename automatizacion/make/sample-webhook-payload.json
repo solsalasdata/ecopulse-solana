@@ -1,0 +1,20 @@
+{
+  "event": "report.created",
+  "source": "citizen",
+  "report_id": "7c912302-a42e-4d42-9fcf-a14170a300b7",
+  "category": "fire",
+  "category_label": "Incendio / Calor",
+  "severity": "high",
+  "severity_label": "Alta",
+  "status": "verified",
+  "title": "Incendio reportado",
+  "description": "Humo visible desde la ruta.",
+  "location_name": "San Salvador de Jujuy",
+  "lat": -24.19,
+  "lng": -65.3,
+  "trust_score": 72,
+  "confirmations": 0,
+  "sha256": "e89786d05faf7f4f3d90c3300ca725921f54cdde00eba48e80a56b3b099bfc2c",
+  "created_at": "2026-12-30T12:00:00.000Z",
+  "notify": true
+}

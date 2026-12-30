@@ -36,6 +36,10 @@ Next.js 16 (App Router) · TypeScript · Tailwind · Leaflet/react-leaflet · lu
 | `POST /api/wallet/challenge` | Emite un desafío de un uso con vencimiento de cinco minutos, ligado al origen, dirección, acción y reporte. Crear reportes, confirmar y pedir un anclaje patrocinado requiere la firma del desafío. |
 | `POST /api/solana/anchor` | El dueño de un reporte ciudadano verificado con foto validada puede solicitar que la tesorería firme el SPL Memo y pague 0.005 SOL. Se registra una única transacción firmada antes de enviarla. Si el dueño decide pagar su propia comisión, el servidor comprueba en Devnet firma, memo y hash (sin recompensa). `GET` informa `configured` y `funded`. |
 
+## Automatización con Make
+
+La carpeta [`automatizacion/make/`](automatizacion/make/) tiene un escenario de Make (plan gratis) que recibe los reportes ciudadanos por webhook, los registra en Google Sheets y avisa por Telegram los eventos relevantes. El envío está apagado mientras `MAKE_WEBHOOK_URL` esté vacío. Guía, blueprint y consumo de créditos: [`automatizacion/make/README.md`](automatizacion/make/README.md).
+
 ### Supabase
 
 En un proyecto nuevo, aplicá [`supabase/schema.sql`](supabase/schema.sql) para la tabla y el bucket privado y después los archivos `supabase/20*.sql` en orden de nombre. En una instalación que ya aplicó el Bloque 1, aplicá [`20261212_operational_reports.sql`](supabase/20261212_operational_reports.sql) y [`20261213_private_report_rows.sql`](supabase/20261213_private_report_rows.sql) **antes** del despliegue. Las filas dejan de ser accesibles directamente a roles públicos y el navegador actualiza desde la API. Las confirmaciones ya se guardan atómicamente en Supabase. Un memo no verifica un incidente: reportes históricos con estado `anchored` pasan a verificación pendiente salvo si su firma coincide con un pago patrocinado finalizado, que conserva la verificación previa. La firma y la recompensa se conservan en ambos casos.
@@ -60,7 +64,7 @@ La demo explícita funciona sin credenciales y no usa Supabase, la tesorería, F
 
 ### Variables de entorno
 
-En [`.env.example`](.env.example): `ECOPULSE_DEMO_MODE`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BUCKET`, los RPC de Devnet y las claves opcionales de la tesorería, Firecrawl y ElevenLabs. Ya no hace falta `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+En [`.env.example`](.env.example): `ECOPULSE_DEMO_MODE`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BUCKET`, los RPC de Devnet y las claves opcionales de la tesorería, Firecrawl, ElevenLabs y Make (`MAKE_WEBHOOK_URL`, `MAKE_WEBHOOK_API_KEY`). Ya no hace falta `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 
 > **Seguridad**: `.env`, `.env.local` y `.treasury-devnet.json` están en `.gitignore`. La service role key y las API keys se usan solo en el servidor. Usá la Treasury **solo en Devnet**.
 

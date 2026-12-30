@@ -233,7 +233,7 @@ function Hero({ markers, featured }: { markers: GlobeMarker[]; featured?: EcoRep
             {t.hero.subtitle}
           </motion.p>
 
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }} className="mt-8">
+          <motion.div initial={{ y: 12 }} animate={{ y: 0 }} transition={{ delay: 0.65 }} className="mt-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <div className="flex flex-col">
                 <Link

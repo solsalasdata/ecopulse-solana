@@ -5,6 +5,7 @@ import { apiResponse, jsonError, readJson } from "@/lib/server/http";
 import { MAX_REPORT_BYTES, preparePhoto } from "@/lib/server/photo";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { parseReportPage } from "@/lib/server/report-pagination";
+import { deliverMakeReportEvent } from "@/lib/server/make-webhook";
 import { createReport, findCitizenReportByHash, listReports, storeImage } from "@/lib/server/store";
 import { parsePublicKey } from "@/lib/server/treasury";
 import { verifyReport } from "@/lib/server/verify";
@@ -111,5 +112,6 @@ async function publishReport(req: Request) {
     await image.remove();
     return jsonError(409, "Esta imagen ya fue reportada (hash duplicado)");
   }
+  await deliverMakeReportEvent(report, "report.created");
   return NextResponse.json({ ok: true, backend, report: backend === "supabase" ? { ...report, imageUrl: null } : report, verification }, { status: 201 });
 }
