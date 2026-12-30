@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { apiResponse, isUuid, jsonError, readJson } from "@/lib/server/http";
 import { rateLimit } from "@/lib/server/rate-limit";
+import { deliverMakeReportEvent, shouldEmitMakeConfirm } from "@/lib/server/make-webhook";
 import { confirmReport, getReport } from "@/lib/server/store";
 import { parsePublicKey } from "@/lib/server/treasury";
 import { authorizeWallet } from "@/lib/server/wallet-auth";
@@ -18,6 +19,8 @@ export function POST(req: Request, { params }: { params: Promise<{ id: string }>
     if (!wallet) return jsonError(400, "Conectá una wallet para confirmar");
     const address = wallet.toBase58();
     await authorizeWallet(req, address, "report:confirm", id, body.proof);
-    return NextResponse.json({ ok: true, report: await confirmReport(id, address) });
+    const report = await confirmReport(id, address);
+    if (shouldEmitMakeConfirm(report)) await deliverMakeReportEvent(report, "report.confirmed");
+    return NextResponse.json({ ok: true, report });
   });
 }

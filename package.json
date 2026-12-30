@@ -13,6 +13,8 @@
     "test:smoke": "tsx --test tests/demo.smoke.ts",
     "test:e2e": "playwright test",
     "reports:clean-photos": "node --env-file-if-exists=.env.local scripts/clean-report-photos.mjs",
+    "make:validate": "node automatizacion/make/validate-blueprint.mjs",
+    "make:simulate": "node --env-file-if-exists=.env.local automatizacion/make/simulate-webhook.mjs",
     "treasury:generate": "node scripts/generate-treasury.mjs"
   },
   "engines": {
